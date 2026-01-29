@@ -68,14 +68,7 @@ function initApp() {
     // Initialize dark mode first
     initDarkMode();
 
-    // Check for onboarding
-    if (Onboarding.shouldShowOnboarding()) {
-        Onboarding.showOnboarding();
-    } else {
-        loadActiveProfile();
-    }
-
-    // Initialize UI components
+    // Initialize UI components first (before loading profile)
     initTabs();
     initProfileSelector();
     initColorPickers();
@@ -91,6 +84,13 @@ function initApp() {
 
     // Initialize preview
     Preview.initPreview();
+
+    // Check for onboarding (after UI is initialized so colors display correctly)
+    if (Onboarding.shouldShowOnboarding()) {
+        Onboarding.showOnboarding();
+    } else {
+        loadActiveProfile();
+    }
 
     // Set up auto-save
     setupAutoSave();
